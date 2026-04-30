@@ -14,19 +14,20 @@ export class AuthService {
             
     }
 
-    async createAccount({email, password, name}) {
-        try {
-            const userAccount = await this.account.create(ID.unique(), email, password, name);
-            if (userAccount) {
-                // call another method
-                return this.login({email, password});
-            } else {
-               return  userAccount;
-            }
-        } catch (error) {
-            throw error;
+   async createAccount({email, password, name}) {
+    try {
+        const userAccount = await this.account.create(ID.unique(), email, password, name);
+        if (userAccount) {
+            // Account created AND user is already logged in
+            // No need to call login()
+            return userAccount;
+        } else {
+            return userAccount;
         }
+    } catch (error) {
+        throw error;
     }
+}
 
     async login({email, password}) {
     try {

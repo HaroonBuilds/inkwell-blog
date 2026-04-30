@@ -98,10 +98,7 @@ export class Service {
         }
     }
 
-    // ---------------------------
-    // FILES (FIXED 🔥)
-    // ---------------------------
-
+   
     async uploadFile(file) {
         try {
             return await this.bucket.createFile(
@@ -109,7 +106,7 @@ export class Service {
                 ID.unique(),
                 file,
                 [
-                    Permission.read(Role.any()) // ✅ public read for images
+                    Permission.read(Role.any()) 
                 ]
             );
         } catch (error) {
